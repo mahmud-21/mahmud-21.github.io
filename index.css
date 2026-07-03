@@ -1053,6 +1053,23 @@ body:not(.user-is-tabbing) a:focus {
     color: var(--white);
 }
 
+.achievement__certificate-card {
+    margin-top: 1.5rem;
+    display: flex;
+    flex-direction: column;
+    gap: 0.75rem;
+}
+
+.achievement__certificate {
+    width: 100%;
+    max-width: 360px;
+    border-radius: 8px;
+    border: 1px solid rgba(255,255,255,0.12);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.10);
+    object-fit: contain;
+}
+
+
 /* --------------------------------------- */
 /* ----- Clients ----- */
 /* --------------------------------------- */
