@@ -34,10 +34,10 @@
     --line-height-normal: 1.7;
     --line-height-small: 1.2;
 
-    --black: #000;
-    --pink: #ff3258;
-    --white: #f0e9f2;
-    --white-1: #e5e5e6da;
+    --black: #050816;
+    --pink: #ff4d6d;
+    --white: #f8fafc;
+    --white-1: #e2e8f0;
 
     /* 
         =====================================================
@@ -51,10 +51,18 @@
     --blue: #1a6ef5;
     --grey-dark: #111111;
     --grey-light: #1a1a1a;
-    --tag-bg: rgba(255, 50, 88, 0.15);
-    --tag-border: rgba(255, 50, 88, 0.4);
-    --card-bg: rgba(255, 255, 255, 0.03);
-    --card-border: rgba(255, 255, 255, 0.08);
+    --tag-bg: rgba(56, 189, 248, 0.16);
+    --tag-border: rgba(56, 189, 248, 0.45);
+    --header-overlay: rgba(2, 8, 23, 0.72);
+    --header-accent: #38bdf8;
+    --header-accent-strong: #0ea5e9;
+    --header-text: #f8fafc;
+    --header-text-soft: #dbeafe;
+    --section-surface: rgba(255, 255, 255, 0.08);
+    --section-surface-strong: rgba(255, 255, 255, 0.12);
+    --section-border: rgba(255, 255, 255, 0.16);
+    --card-bg: rgba(255, 255, 255, 0.08);
+    --card-border: rgba(255, 255, 255, 0.16);
 
     --container-max-width: 1180px;
     --container-normal-width: 800px;
@@ -78,8 +86,8 @@
     --transition-fast: all 0.2s ease;
     --transition-normal: all 0.3s ease;
     --transition-slow: all 0.4s ease;
-    --box-shadow-card: 0 4px 20px rgba(0, 0, 0, 0.3);
-    --box-shadow-hover: 0 8px 30px rgba(255, 50, 88, 0.15);
+    --box-shadow-card: 0 8px 30px rgba(0, 0, 0, 0.3);
+    --box-shadow-hover: 0 12px 35px rgba(56, 189, 248, 0.18);
 }
 
 html {
@@ -100,7 +108,7 @@ body {
     font-weight: 400;
     color: var(--white-1);
     line-height: var(--line-height-normal);
-    background: var(--black);
+    background: linear-gradient(180deg, var(--black) 0%, #0b1220 100%);
     overflow-x: hidden;
 }
 
@@ -136,6 +144,7 @@ body {
 section {
     padding: var(--gutter-huge) 0;
     border-bottom: var(--border-light);
+    background: linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.02));
 }
 
 img {
@@ -275,7 +284,9 @@ body:not(.user-is-tabbing) a:focus {
 }
 
 .btn--pink {
-    background: var(--pink);
+    background: var(--header-accent-strong);
+    border-color: var(--header-accent-strong);
+    color: var(--header-text);
     transition: var(--transition-fast);
 }
 
@@ -286,6 +297,8 @@ body:not(.user-is-tabbing) a:focus {
 .btn--pink:hover,
 .btn--pink:focus {
     background: transparent;
+    border-color: var(--header-accent);
+    color: var(--header-text);
 }
 
 .link__text {
@@ -448,7 +461,7 @@ body:not(.user-is-tabbing) a:focus {
 /* --------------------------------------- */
 
 .header {
-    background: linear-gradient(rgba(0,0,0, .1), rgba(0,0,0, .4)),
+    background: linear-gradient(90deg, var(--header-overlay) 0%, rgba(2, 8, 23, 0.55) 45%, rgba(2, 8, 23, 0.28) 100%),
         url('./images/header.jpg');
     height: 100vh;
     background-size: cover;
@@ -461,6 +474,8 @@ body:not(.user-is-tabbing) a:focus {
     position: absolute;
     top: 50%;
     transform: translateY(-50%);
+    max-width: 72rem;
+    text-shadow: 0 6px 25px rgba(0, 0, 0, 0.35);
 }
 
 .header__text p {
@@ -476,7 +491,7 @@ body:not(.user-is-tabbing) a:focus {
 */
 .header__role {
     font-size: var(--font-size-medium) !important;
-    color: var(--pink) !important;
+    color: var(--header-accent) !important;
     margin-bottom: 1rem !important;
     font-family: 'Jost', sans-serif;
     letter-spacing: 0.2rem;
@@ -488,7 +503,7 @@ body:not(.user-is-tabbing) a:focus {
 */
 .header__description {
     font-size: var(--font-size-small) !important;
-    color: var(--white-1) !important;
+    color: var(--header-text-soft) !important;
     margin-bottom: 3rem !important;
     max-width: var(--container-medium-width);
 }
@@ -584,17 +599,15 @@ body:not(.user-is-tabbing) a:focus {
 
 .about__facts li {
     padding: 0.8rem 0;
-    border-bottom: 1px solid var(--card-border);
+    border-bottom: 1px solid var(--section-border);
     font-size: var(--font-size-small);
-    /* 
-        Adds a smooth transition when hovering on each fact 
-    */
+    color: var(--white);
     transition: var(--transition-fast);
 }
 
 .about__facts li:hover {
     padding-left: 1rem;
-    color: var(--white);
+    color: var(--header-accent);
 }
 
 /* --------------------------------------- */
@@ -628,13 +641,11 @@ body:not(.user-is-tabbing) a:focus {
     Web Development, Tools etc.)
 */
 .skills__category {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: var(--section-surface);
+    border: 1px solid var(--section-border);
     border-radius: 8px;
     padding: var(--gutter-normal);
-    /* 
-        Smooth hover effect on cards
-    */
+    box-shadow: var(--box-shadow-card);
     transition: var(--transition-normal);
 }
 
@@ -646,7 +657,7 @@ body:not(.user-is-tabbing) a:focus {
 
 .skills__category h3 {
     font-size: var(--font-size-normal);
-    color: var(--pink);
+    color: var(--header-accent);
     margin-bottom: var(--gutter-small);
     /* 
         Adds a small line under each category title
@@ -834,10 +845,11 @@ body:not(.user-is-tabbing) a:focus {
 */
 .education__item {
     position: relative;
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: var(--section-surface);
+    border: 1px solid var(--section-border);
     border-radius: 8px;
     padding: var(--gutter-normal);
+    box-shadow: var(--box-shadow-card);
     transition: var(--transition-normal);
 }
 
@@ -881,6 +893,12 @@ body:not(.user-is-tabbing) a:focus {
     font-size: var(--font-size-normal);
     color: var(--white);
     margin-bottom: 0.5rem;
+}
+
+.education__item:hover h3,
+.education__item:hover .education__university,
+.education__item:hover .education__courses {
+    color: var(--header-text);
 }
 
 /* 
@@ -955,15 +973,12 @@ body:not(.user-is-tabbing) a:focus {
     Individual certification card 
 */
 .certification__item {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: var(--section-surface-strong);
+    border: 1px solid var(--section-border);
     border-radius: 8px;
     padding: var(--gutter-small);
-    /* 
-        Top border accent in pink
-        Like a colored stripe at top of each card
-    */
-    border-top: 3px solid var(--pink);
+    border-top: 3px solid var(--header-accent);
+    box-shadow: var(--box-shadow-card);
     transition: var(--transition-normal);
 }
 
@@ -1031,26 +1046,23 @@ body:not(.user-is-tabbing) a:focus {
     Gets a card-like treatment with hover effect
 */
 .achievements__list li {
-    background: var(--card-bg);
-    border: 1px solid var(--card-border);
+    background: var(--section-surface);
+    border: 1px solid var(--section-border);
     border-radius: 8px;
     padding: 2rem var(--gutter-normal);
     font-size: var(--font-size-small);
-    color: var(--white-1);
-    /* 
-        Left pink border accent
-        Like a colored sidebar on each achievement
-    */
-    border-left: 3px solid var(--pink);
+    color: var(--white);
+    border-left: 3px solid var(--header-accent);
+    box-shadow: var(--box-shadow-card);
     transition: var(--transition-normal);
     line-height: var(--line-height-normal);
 }
 
 .achievements__list li:hover {
-    background: rgba(255, 50, 88, 0.05);
+    background: rgba(56, 189, 248, 0.1);
     border-left-width: 6px;
     transform: translateX(5px);
-    color: var(--white);
+    color: var(--header-text);
 }
 
 .achievement__certificate-card {
