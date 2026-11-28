@@ -1,69 +1,36 @@
+
 <!DOCTYPE html>
 <html lang="en">
-
+ 
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <link rel="shortcut icon" type="image/png" href="./images/favicon.png" />
-
-  <!--
-    =====================================================
-    STEP 1: UPDATE YOUR PAGE TITLE
-    Replace "Md Mahmudur Rahman" with your name
-    The title shows in browser tab
-    =====================================================
-  -->
+ 
   <title>Md Mahmudur Rahman | ICT Student | MBSTU</title>
-
-  <!--
-    =====================================================
-    STEP 2: UPDATE META DESCRIPTION
-    Write 1-2 sentences about yourself
-    This helps in Google Search results
-    Example: "IT Student at MBSTU passionate about..."
-    =====================================================
-  -->
-  <meta name="description" content="Md Mahmudur Rahman - ICT Student at 
-  Mawlana Bhashani Science and Technology University. Passionate about 
-  research,programming, web development and problem solving.">
-
-  <!--
-    =====================================================
-    STEP 3: UPDATE META KEYWORDS
-    Add your skills and technologies you know
-    =====================================================
-  -->
-  <meta name="keywords" content="Md Mahmudur Rahman, ICT Student, MBSTU, 
-  C, C++, Java, HTML, CSS" />
-
+ 
+  <meta name="description" content="Md Mahmudur Rahman - ICT Student at Mawlana Bhashani Science and Technology University. Passionate about research, programming, web development and problem solving.">
+ 
+  <meta name="keywords" content="Md Mahmudur Rahman, ICT Student, MBSTU, C, C++, Java, HTML, CSS" />
+ 
+  <!-- Open Graph tags so shared links (LinkedIn, Facebook, etc.) show a nice preview -->
+  <meta property="og:title" content="Md Mahmudur Rahman | ICT Student | MBSTU" />
+  <meta property="og:description" content="ICT Student at Mawlana Bhashani Science and Technology University. Passionate about programming, web development and problem solving." />
+  <meta property="og:type" content="website" />
+  <meta property="og:image" content="./images/mahmud.jpg" />
+ 
   <link rel="stylesheet" href="index.css" />
-
-  <!--
-    =====================================================
-    STEP 4: GOOGLE FONTS (Already included in template)
-    You can change the font if you want
-    Visit: https://fonts.google.com
-    =====================================================
-  -->
 </head>
-
+ 
 <body>
-
-  <!-- 
-    =====================================================
-    NAVIGATION BAR
-    These are the menu links at the top
-    Each href="#something" links to a section below
-    You can add or remove menu items
-    =====================================================
-  -->
-
+ 
+  <!-- Skip link: lets keyboard/screen-reader users jump past the nav straight to content -->
+  <a href="#main-content" class="skip-link">Skip to main content</a>
+ 
   <header class="header" role="banner" id="top">
     <div class="row">
       <nav class="nav" role="navigation">
         <ul class="nav__items">
-
-          <!-- Keep these nav links matching your section IDs below -->
           <li class="nav__item">
             <a href="#about" class="nav__link">About</a>
           </li>
@@ -80,487 +47,237 @@
             <a href="#certifications" class="nav__link">Certifications</a>
           </li>
           <li class="nav__item">
+            <a href="#achievements" class="nav__link">Achievements</a>
+          </li>
+          <li class="nav__item">
             <a href="#contact" class="nav__link">Contact</a>
           </li>
-
         </ul>
       </nav>
     </div>
-
-    <!-- 
-      =====================================================
-      HERO SECTION (The big introduction at the top)
-      =====================================================
-    -->
+ 
     <div class="header__text-box row">
       <div class="header__text">
-
+ 
         <h1 class="heading-primary">
-          <!--
-            YOUR FULL NAME HERE
-            Make it professional - use your full name
-          -->
           <span>Md Mahmudur Rahman</span>
         </h1>
-
-        <!--
-          YOUR ROLE/TITLE
-          As a student you can write:
-          - "IT Student & Aspiring Developer"
-          - "Future Software Engineer"
-          - "Web Developer in Training"
-          Pick what represents you best
-        -->
+ 
         <p class="header__role">
-          ICT Student | Passionate Learner | Try to deep dive in problem solving 
+          ICT Student | Passionate Learner | Try to deep dive in problem solving
         </p>
-
-        <!--
-          SHORT INTRODUCTION (1-2 sentences max)
-          Keep it simple and impactful
-          Tell visitors WHO you are and WHAT you want to do
-        -->
+ 
         <p class="header__description">
-          2nd Year 2nd Semester ICT Student at MBSTU 🎓 | Passionate about building 
-          things with code | Currently learning  Object Oriented Pattern and Design with JAVA ,Communication Engineering ,Microprocessor and Embedded System and Flutter.
-
+          2nd Year 2nd Semester ICT Student at MBSTU 🎓 | Passionate about building
+          things with code | Currently learning Object Oriented Pattern and Design with JAVA, Communication Engineering, Microprocessor and Embedded System, and Flutter.
         </p>
-
-        <!--
-          CALL TO ACTION BUTTONS
-          You should have 2 buttons:
-          1. Contact button
-          2. Resume/CV Download button
-        -->
+ 
         <div class="header__buttons">
           <a href="#contact" class="btn btn--pink">Get in touch</a>
-
-          <!--
-            =====================================================
-            STEP 5: ADD YOUR RESUME
-            Upload your CV to Google Drive
-            Make it publicly accessible
-            Replace the href with your Google Drive link
-            OR use a PDF file in your project folder
-            Example: href="./files/my-resume.pdf"
-            =====================================================
-          -->
-          <a href="./files/resume.pdf" 
-             class="btn" 
+ 
+          <a href="./files/resume.pdf"
+             class="btn"
              target="_blank"
              download>
             Download CV
           </a>
         </div>
-
+ 
       </div>
     </div>
   </header>
-
-  <main role="main">
-
-    <!-- 
-      =====================================================
-      ABOUT SECTION
-      Tell people who you are
-      This is one of the MOST IMPORTANT sections
-      =====================================================
-    -->
-    <section class="about" id="about">
+ 
+  <main role="main" id="main-content">
+ 
+    <!-- ABOUT -->
+    <section class="about fade-in" id="about">
       <div class="row">
         <h2>About Me</h2>
         <div class="about__content">
-
+ 
           <div class="about__text">
-            <!--
-              WRITE YOUR STORY HERE
-              Answer these questions in your paragraph:
-              1. Who are you?
-              2. What are you studying?
-              3. What are you passionate about?
-              4. What are your goals?
-              5. What makes you different?
-
-              EXAMPLE (Replace with your own words):
-              "I am a 2nd year 2nd Semester Information and Communication Technology
-              student at MBSTU. I am passionate about..."
-              
-              DO NOT use Lorem ipsum - write REAL content about yourself!
-            -->
             <p>
               Hello! I am Md Mahmudur Rahman, a passionate 2nd year 2nd Semester
               Information and Communication Technology student at MBSTU. I am passionate about learning new technologies, solving problems through programming, and building projects that make a difference. I am constantly seeking opportunities to grow my skills and contribute to meaningful tech solutions.
             </p>
-
+ 
             <p>
-              <!--
-                ADD YOUR PASSION AND INTERESTS HERE
-                What do you love about IT?
-                What specific field interests you most?
-                (Web Dev, AI, Cybersecurity, Mobile Apps etc.)
-              -->
-              I am deeply passionate about   solving real-world problems through code. 
-     
-              I enjoy learning new technologies 
-              and building projects that make a difference.
+              I am deeply passionate about solving real-world problems through code.
+              I enjoy learning new technologies and building projects that make a difference.
             </p>
-
+ 
             <p>
-              <!--
-                ADD YOUR GOALS HERE
-                Where do you see yourself in the future?
-                What kind of job/career do you want?
-              -->
-              My goal is to become a full-stack 
-              developer and contribute to meaningful tech solutions 
+              My goal is to become a full-stack developer and contribute to meaningful tech solutions
               in Bangladesh and beyond.
             </p>
-
-            <!--
-              QUICK FACTS ABOUT YOU
-              These make your profile more personal
-              Fill in with your actual information
-            -->
+ 
             <ul class="about__facts">
               <li>📍 Location: Bhola, Bangladesh</li>
               <li>🎓 University: MBSTU, Tangail</li>
               <li>📚 Year: 2nd Year, 2nd Semester</li>
-              <li>💻 Department: Information & Communication Technology</li>
+              <li>💻 Department: Information &amp; Communication Technology</li>
               <li>🎯 Interest: JAVA Development, AI, App Development</li>
-              <li>📖 Currently Learning: Flutter,Dart Programming Language</li>
+              <li>📖 Currently Learning: Flutter, Dart Programming Language</li>
             </ul>
-
+ 
             <a href="./files/resume.pdf" class="btn" target="_blank">
               My Resume
             </a>
           </div>
-
+ 
           <div class="about__photo-container">
-            <!--
-              =====================================================
-              STEP 6: ADD YOUR PHOTO
-              - Take a professional/semi-professional photo
-              - Good lighting, plain background preferred
-              - Smile! 😊
-              - Save it in ./images/ folder
-              - Replace "your-photo.jpg" with your filename
-              
-              TIP: Use a square photo for best results
-              =====================================================
-            -->
-            <img 
-class="about__photo" src="./images/mahmud.jpg"
-              alt="Md Mahmudur Rahman - IT Student at MBSTU" 
+            <img
+              class="about__photo" src="./images/mahmud.jpg"
+              alt="Md Mahmudur Rahman - IT Student at MBSTU"
             />
           </div>
-
+ 
         </div>
       </div>
     </section>
-
-    <!-- 
-      =====================================================
-      SKILLS SECTION ⭐ (Very Important for IT Students!)
-      Show what technologies and tools you know
-      Be HONEST - only list what you actually know
-      =====================================================
-    -->
-    <section class="skills" id="skills">
+ 
+    <!-- SKILLS -->
+    <section class="skills fade-in" id="skills">
       <div class="row">
         <h2>My Skills</h2>
-
+ 
         <div class="skills__content">
-
-          <!-- PROGRAMMING LANGUAGES -->
+ 
           <div class="skills__category">
             <h3>Programming Languages</h3>
-            <!--
-              LIST ONLY LANGUAGES YOU HAVE ACTUALLY USED
-              Remove any you don't know
-              Add any missing ones
-              
-              Common IT student skills:
-              C, C++, Java, Python, JavaScript, PHP
-            -->
             <div class="skills__tags">
               <span class="skills__tag">C</span>
               <span class="skills__tag">C++</span>
               <span class="skills__tag">Java</span>
-              <!-- Add Python if you know it -->
-              <!-- <span class="skills__tag">Python</span> -->
-              <!-- Add JavaScript if you know it -->
-              <!-- <span class="skills__tag">JavaScript</span> -->
             </div>
           </div>
-
-          <!-- WEB DEVELOPMENT -->
+ 
           <div class="skills__category">
             <h3>Web Development</h3>
-            <!--
-              Add/remove based on what you know:
-              HTML, CSS, JavaScript, Bootstrap, React etc.
-            -->
             <div class="skills__tags">
               <span class="skills__tag">HTML5</span>
               <span class="skills__tag">CSS3</span>
-              <!-- Add these if you know them -->
-              <!-- <span class="skills__tag">JavaScript</span> -->
-              <!-- <span class="skills__tag">Bootstrap</span> -->
-              <!-- <span class="skills__tag">React</span> -->
             </div>
           </div>
-
-          <!-- DATABASE -->
+ 
           <div class="skills__category">
             <h3>Database</h3>
-            <!--
-              Common databases in IT curriculum:
-              MySQL, Oracle, MongoDB, SQLite
-              Only add what you've actually used
-            -->
             <div class="skills__tags">
-              <!-- <span class="skills__tag">MySQL</span> -->
-              <!-- <span class="skills__tag">Oracle</span> -->
-              <!-- Add what you know -->
-              <span class="skills__tag">
-                [Add databases you know]
-              </span>
+              <span class="skills__tag skills__tag--learning">Studying DBMS coursework — hands-on projects coming soon</span>
             </div>
           </div>
-
-          <!-- TOOLS & SOFTWARE -->
+ 
           <div class="skills__category">
-            <h3>Tools & Software</h3>
-            <!--
-              Tools you use for development:
-              VS Code, Git, GitHub, Eclipse, IntelliJ,
-              Figma, Adobe XD, Linux, etc.
-            -->
+            <h3>Tools &amp; Software</h3>
             <div class="skills__tags">
               <span class="skills__tag">VS Code</span>
               <span class="skills__tag">Git</span>
               <span class="skills__tag">GitHub</span>
-              <!-- <span class="skills__tag">Linux</span> -->
-              <!-- Add others you use -->
             </div>
           </div>
-
-          <!-- SOFT SKILLS -->
+ 
+          <div class="skills__category">
+            <h3>Currently Learning</h3>
+            <div class="skills__tags">
+              <span class="skills__tag">Flutter</span>
+              <span class="skills__tag">Dart</span>
+              <span class="skills__tag">OOP Design Patterns</span>
+              <span class="skills__tag">Microprocessor &amp; Embedded Systems</span>
+            </div>
+          </div>
+ 
           <div class="skills__category">
             <h3>Soft Skills</h3>
-            <!--
-              Don't forget soft skills!
-              They matter a lot to employers
-            -->
             <div class="skills__tags">
               <span class="skills__tag">Problem Solving</span>
               <span class="skills__tag">Teamwork</span>
               <span class="skills__tag">Communication</span>
               <span class="skills__tag">Critical Thinking</span>
-              <!-- Add your strong soft skills -->
             </div>
           </div>
-
+ 
         </div>
       </div>
     </section>
-
-    <!-- 
-      =====================================================
-      PROJECTS SECTION ⭐⭐ (MOST Important Section!)
-      
-      As an IT student, projects are your PROOF OF SKILLS
-      
-      If you don't have many projects yet, that's okay!
-      Start building small projects now:
-      
-      PROJECT IDEAS FOR IT STUDENTS:
-      ================================
-      BEGINNER:
-      - Calculator (HTML/CSS/JS)
-      - To-Do List App
-      - Simple Quiz App
-      - Student Grade Calculator (C/C++)
-      - Library Management System (C++)
-      
-      INTERMEDIATE:
-      - Personal Portfolio Website (this!)
-      - Weather App (using API)
-      - Simple Blog Website
-      - Student Result System (with Database)
-      - E-commerce UI Design
-      
-      ADVANCED (Future goals):
-      - Full Stack Web Application
-      - Android App
-      - Machine Learning Project
-      
-      FOR EACH PROJECT INCLUDE:
-      - Project Name
-      - What it does (description)
-      - Technologies used
-      - Live Demo link (use Netlify/Vercel for free)
-      - GitHub link (very important!)
-      - Screenshot
-      =====================================================
-    -->
-
-    <section class="work" id="work">
+ 
+    <!-- PROJECTS -->
+    <section class="work fade-in" id="work">
       <div class="row">
         <h2>My Projects</h2>
         <div class="work__boxes">
-
-          <!-- 
-            PROJECT 1
-            Replace ALL the placeholder content below
-          -->
+ 
           <div class="work__box">
             <div class="work__text">
-
-              <!--
-                PROJECT NAME
-                Give a clear, professional name
-                Example: "Student Management System"
-                NOT just "Project 1"
-              -->
+ 
               <h3>Simple E-Commerce Solution</h3>
-
-              <!--
-                PROJECT DESCRIPTION
-                2-3 sentences explaining:
-                1. What does it do?
-                2. Who is it for?
-                3. What problem does it solve?
-                
-                EXAMPLE:
-                "A web-based student management system that allows
-                teachers to track student attendance and grades.
-                Built as part of my Database Management coursework."
-              -->
+ 
               <p>
-                With this solution a shop keeper can handle and control the selling and buying products of his shop.
+                A console-based shop management program that lets a shop keeper track and control buying
+                and selling of products. Built as a hands-on project to practice core programming and
+                data-handling concepts.
               </p>
-
-              <!--
-                TECHNOLOGIES USED
-                List the actual languages/frameworks used
-              -->
+ 
               <ul class="work__list">
-                <li>C++ programming Language</li>
-                 <li>VS Code as an IDE</li>
-                
+                <li>C++ Programming Language</li>
+                <li>VS Code as an IDE</li>
               </ul>
-
+ 
               <div class="work__links">
                 <!--
-                  LIVE DEMO LINK
-                  Deploy your project for FREE using:
-                  - Netlify (netlify.com) - for HTML/CSS/JS
-                  - Vercel (vercel.com) - for React etc.
-                  - GitHub Pages - for static sites
-                  
-                  Replace href with your live site URL
-                  If no live demo, you can remove this link
+                  TODO: this is a console/desktop C++ program, so there's no
+                  live web demo — once the source is on GitHub, replace the
+                  href below with the real repo URL and this link will work.
                 -->
-                <a href="YOUR-LIVE-SITE-URL" 
-                   target="_blank" 
-                   class="link__text">
-                  Visit Site <span>&rarr;</span>
-                </a>
-
-                <!--
-                  GITHUB LINK ⭐ Very Important!
-                  - Create a GitHub account if you don't have one
-                  - Upload ALL your projects to GitHub
-                  - It shows recruiters your actual code
-                  
-                  Replace href with your GitHub repo link
-                -->
-                <a href="YOUR-GITHUB-REPO-LINK" 
-                   title="View Source Code" 
+                <a href="https://github.com/mahmud-21"
+                   title="View Source Code"
                    target="_blank">
-                  <img src="./images/github.svg" 
-                 class="footer__social-image" 
+                  <img src="./images/github.svg"
+                 class="footer__social-image"
                  alt="GitHub">
                 </a>
+                <span class="work__note">Source code coming soon to GitHub</span>
               </div>
             </div>
-
+ 
             <div class="work__image-box">
-              <!--
-                PROJECT SCREENSHOT
-                Take a screenshot of your project
-                Save in ./images/ folder
-                Recommended size: 1200x800px
-                
-                Tools to take good screenshots:
-                - Windows Snipping Tool
-                - Browser full page screenshot
-                
-                If no screenshot yet, use a placeholder
-              -->
-              <img src="./images/project-1.png" 
-                   class="work__image" 
-                   alt="[Project Name] Screenshot" />
+              <img src="./images/project-1.png"
+                   class="work__image"
+                   alt="Simple E-Commerce Solution screenshot" />
             </div>
           </div>
-
-          <!-- 
-            PROJECT 2
-            Copy the above work__box div and paste it here
-            Then update with your second project details
-            
-            REMOVE this comment and the placeholder if you
-            don't have a second project yet - it's okay!
-            Better to show 1 real project than 3 fake ones
+ 
+          <!--
+            Add more work__box blocks here as you finish more projects.
+            Two or three real projects (even small ones) make this section
+            much stronger — a to-do app, a student result system, or a
+            small Java/Flutter app would all work well.
           -->
-
-          <!-- 
-            PROJECT 3
-            Same as above - only add if you have real projects
-          -->
-
+ 
         </div>
       </div>
     </section>
-
-    <!-- 
-      =====================================================
-      EDUCATION SECTION ⭐ (Important for Students!)
-      
-      As a student with limited work experience,
-      your education is very important to show
-      =====================================================
-    -->
-    <section class="education" id="education">
+ 
+    <!-- EDUCATION -->
+    <section class="education fade-in" id="education">
       <div class="row">
         <h2>Education</h2>
-
+ 
         <div class="education__content">
-
-          <!-- CURRENT DEGREE -->
+ 
           <div class="education__item">
-            <div class="education__year">28 October,2024  - Present</div>
-            <!--
-              UPDATE WITH YOUR ACTUAL ENROLLMENT YEAR
-              Replace 2023 with the year you started
-            -->
+            <div class="education__year">28 October, 2024 - Present</div>
             <div class="education__details">
-              <h3>B.Sc(Engg.) in Information and 
+              <h3>B.Sc(Engg.) in Information and
                   Communication Technology (ICT)
               </h3>
               <p class="education__university">
-                Mawlana Bhashani Science and Technology University 
+                Mawlana Bhashani Science and Technology University
                 (MBSTU), Tangail, Bangladesh
               </p>
-              <!--
-                ADD YOUR CGPA IF IT'S GOOD (3.0+)
-                If not, you can skip the CGPA line
-              -->
               <p class="education__grade">
                 CGPA: 3.82 / 4.00
               </p>
-
+ 
               <div class="achievement__certificate-card">
                 <p><strong>B.Sc. Certificates</strong></p>
                 <a href="./images/bsc1.png" target="_blank">
@@ -580,48 +297,33 @@ class="about__photo" src="./images/mahmud.jpg"
                   </a>
                 </p>
               </div>
-              <!--
-                ADD RELEVANT COURSES YOU'VE TAKEN
-                Pick the ones most relevant to tech
-              -->
+ 
               <p class="education__courses">
-                <strong>Relevant Courses:</strong> 
-                 Data Structures, Algorithms, 
-                Operating Systems, OOP, Computer Organization and Architecture, 
-                Computer Networks, Object Oriented Pattern and Design,Basic Programming with C,Microprocessor and Embedded System,Database Management System etc.
+                <strong>Relevant Courses:</strong>
+                Data Structures, Algorithms,
+                Operating Systems, OOP, Computer Organization and Architecture,
+                Computer Networks, Object Oriented Pattern and Design, Basic Programming with C, Microprocessor and Embedded System, Database Management System etc.
               </p>
             </div>
           </div>
-
-          <!-- HIGHER SECONDARY / HSC -->
+ 
           <div class="education__item">
             <div class="education__year">
-              <!--
-                ADD YOUR HSC YEAR
-                Format: "Year of Passing"
-              -->
-               HSC Passing Year : 2023
+              HSC Passing Year: 2023
             </div>
             <div class="education__details">
               <h3>Higher Secondary Certificate (HSC)</h3>
               <p class="education__university">
-                <!--
-                  ADD YOUR COLLEGE NAME AND BOARD
-                -->
-              Bhola Govt. College, Barisal Board.
+                Bhola Govt. College, Barisal Board.
               </p>
               <p class="education__grade">
-                <!--
-                  ADD YOUR GPA
-                  Only include if 4.0+ or impressive
-                -->
                 GPA: 5.00 / 5.00
               </p>
-              <p>Science </p>
+              <p>Science</p>
               <p class="education__scholarship">
-                Scholarship : General Scholarship 
+                Scholarship: General Scholarship
               </p>
-
+ 
               <div class="achievement__certificate-card">
                 <p><strong>HSC Marksheet</strong></p>
                 <a href="./images/hsc.png" target="_blank">
@@ -635,23 +337,22 @@ class="about__photo" src="./images/mahmud.jpg"
               </div>
             </div>
           </div>
-
-          <!-- SSC - You can add this too -->
+ 
           <div class="education__item">
             <div class="education__year">
-              SSC Passing Year : 2021
+              SSC Passing Year: 2021
             </div>
             <div class="education__details">
               <h3>Secondary School Certificate (SSC)</h3>
               <p class="education__university">
-               Bhola Govt.  High School, Barisal Board.
+               Bhola Govt. High School, Barisal Board.
               </p>
               <p class="education__grade">
                 GPA: 5.00 / 5.00
               </p>
-              <p>Science </p>
+              <p>Science</p>
                <p class="education__scholarship">
-               Scholarship : Talentpool Scholarship 
+               Scholarship: Talentpool Scholarship
               </p>
               <div class="achievement__certificate-card">
                 <p><strong>SSC Scholarship List</strong></p>
@@ -666,96 +367,50 @@ class="about__photo" src="./images/mahmud.jpg"
               </div>
             </div>
           </div>
-
+ 
         </div>
       </div>
     </section>
-
-    <!-- 
-      =====================================================
-      CERTIFICATIONS SECTION
-      
-      As a student, online certifications show initiative!
-      
-      FREE CERTIFICATIONS YOU CAN GET:
-      ===================================
-      1. Google Digital Marketing (google.com/certificates)
-      2. freeCodeCamp (freecodecamp.org) - Web Dev
-      3. Coursera (with financial aid) - Many options
-      4. Cisco NetAcad - Networking basics
-      5. HackerRank - Programming certificates
-      6. LinkedIn Learning - Various tech courses
-      7. edX - Computer Science courses
-      8. Bangladesh ICT Division courses
-      
-      Start getting certifications NOW!
-      Even 1-2 certifications look great on portfolio
-      =====================================================
-    -->
-    <section class="certifications" id="certifications">
+ 
+    <!-- CERTIFICATIONS -->
+    <section class="certifications fade-in" id="certifications">
       <div class="row">
         <h2>Certifications</h2>
-
+ 
         <div class="certifications__content">
           <!--
-            FOR EACH CERTIFICATION ADD:
-            - Certificate Name
-            - Issuing Organization
-            - Date Received
-            - Verification Link (if available)
-            
-            If you don't have any yet, REMOVE this section
-            and add it once you earn some certificates
-            
-            EXAMPLE FORMAT:
+            No stand-alone certifications yet — the achievements section
+            below already covers the AI symposium and volunteering.
+            Once you finish a course (freeCodeCamp, Coursera, HackerRank,
+            Cisco NetAcad, etc.) add a certification__item card here, e.g:
+ 
+            <div class="certification__item">
+              <h3>Certificate Name</h3>
+              <p>Issuing Organization | Month, Year</p>
+              <a href="verification-link" target="_blank" class="link__text">
+                Verify Certificate <span>&rarr;</span>
+              </a>
+            </div>
           -->
-          <div class="certification__item">
-            <h3>[Certificate Name]</h3>
-            <p>[Issuing Organization] | [Month, Year]</p>
-            <a href="[Verification Link]" 
-               target="_blank" 
-               class="link__text">
-              Verify Certificate <span>&rarr;</span>
-            </a>
-          </div>
-
-          <!-- Add more certifications as you earn them -->
-
+          <p class="certifications__empty">
+            No standalone certifications yet — check the
+            <a href="#achievements" class="link__text">Achievements</a> section
+            for symposium participation and volunteering. New certificates will
+            be added here as they're earned.
+          </p>
         </div>
       </div>
     </section>
-
-    <!-- 
-      =====================================================
-      ACHIEVEMENTS / EXTRACURRICULAR SECTION
-      
-      Add things like:
-      - Participated in programming contests
-      - Hackathon participation
-      - Club memberships (Computer Club, etc.)
-      - Volunteer work
-      - Academic awards
-      - Leadership roles
-      =====================================================
-    -->
-    <section class="achievements" id="achievements">
+ 
+    <!-- ACHIEVEMENTS -->
+    <section class="achievements fade-in" id="achievements">
       <div class="row">
-        <h2>Achievements & Activities</h2>
-
+        <h2>Achievements &amp; Activities</h2>
+ 
         <div class="achievements__content">
-          <!--
-            ADD YOUR ACHIEVEMENTS HERE
-            Be specific! Include dates and organizations
-            
-            Examples:
-            - "Participated in ICPC Programming Contest 2024"
-            - "Member of MBSTU Computer Science Club"
-            - "Volunteer at [Event Name]"
-            - "Dean's List / Academic Excellence Award"
-          -->
           <ul class="achievements__list">
             <li>
-              🎓 Participated in the 1st INTERNATIONAL SYMPOSIUM ON AI RESEARCH & GRADUATE SCHOLARSHIP PATHWAYN-AIRGSP 2026
+              🎓 Participated in the 1st INTERNATIONAL SYMPOSIUM ON AI RESEARCH &amp; GRADUATE SCHOLARSHIP PATHWAY N-AIRGSP 2026
               <div class="achievement__certificate-card">
                 <p>
                   <a href="https://sdg.mbstu.ac.bd/" target="_blank" class="link__text">
@@ -763,13 +418,13 @@ class="about__photo" src="./images/mahmud.jpg"
                   </a>
                 </p>
                 <a href="./images/certificate.png" target="_blank">
-                  <img src="./images/certificate.png" 
-                       alt="AI Symposium Participation Certificate" 
+                  <img src="./images/certificate.png"
+                       alt="AI Symposium Participation Certificate"
                        class="achievement__certificate" />
                 </a>
                 <p>
-                  <a href="./images/certificate.png" 
-                     target="_blank" 
+                  <a href="./images/certificate.png"
+                     target="_blank"
                      class="link__text">
                     View Participation Certificate <span>&rarr;</span>
                   </a>
@@ -777,7 +432,7 @@ class="about__photo" src="./images/mahmud.jpg"
               </div>
             </li>
             <li>
-              🎓Participated as volunteer in the 1st INTERNATIONAL SYMPOSIUM ON AI RESEARCH & GRADUATE SCHOLARSHIP PATHWAYN-AIRGSP 2026
+              🎓 Participated as volunteer in the 1st INTERNATIONAL SYMPOSIUM ON AI RESEARCH &amp; GRADUATE SCHOLARSHIP PATHWAY N-AIRGSP 2026
               <div class="achievement__certificate-card">
                 <p>
                   <a href="https://sdg.mbstu.ac.bd/" target="_blank" class="link__text">
@@ -785,13 +440,13 @@ class="about__photo" src="./images/mahmud.jpg"
                   </a>
                 </p>
                 <a href="./images/volunteer.png" target="_blank">
-                  <img src="./images/volunteer.png" 
-                       alt="AI Symposium Volunteer Certificate" 
+                  <img src="./images/volunteer.png"
+                       alt="AI Symposium Volunteer Certificate"
                        class="achievement__certificate" />
                 </a>
                 <p>
-                  <a href="./images/volunteer.png" 
-                     target="_blank" 
+                  <a href="./images/volunteer.png"
+                     target="_blank"
                      class="link__text">
                     View Volunteer Certificate <span>&rarr;</span>
                   </a>
@@ -799,7 +454,7 @@ class="about__photo" src="./images/mahmud.jpg"
               </div>
             </li>
             <li>
-              🎓Became first at Junior Math Olympiad Contest -2025 
+              🎓 Became first at Junior Math Olympiad Contest - 2025
                <div class="achievement__certificate-card">
                  <p>
                   <a href="https://www.facebook.com/share/p/1EEMfTCGsp/" target="_blank" class="link__text">
@@ -807,13 +462,13 @@ class="about__photo" src="./images/mahmud.jpg"
                   </a>
                 </p>
                 <a href="./images/math.jpg" target="_blank">
-                  <img src="./images/math.jpg" 
-                       alt="Math Olympiad 2025" 
+                  <img src="./images/math.jpg"
+                       alt="Math Olympiad 2025"
                        class="achievement__certificate" />
                 </a>
                 <p>
-                  <a href="./images/math.jpg" 
-                     target="_blank" 
+                  <a href="./images/math.jpg"
+                     target="_blank"
                      class="link__text">
                     View Math Olympiad Achievement <span>&rarr;</span>
                   </a>
@@ -821,7 +476,7 @@ class="about__photo" src="./images/mahmud.jpg"
               </div>
             </li>
             <li>
-              🌟 Participated in the 2nd Inter Hall Debate Festival - 2025.Inter Hall Debate is organized with all the best debaters of my university.
+              🌟 Participated in the 2nd Inter Hall Debate Festival - 2025, alongside the best debaters at my university.
                <div class="achievement__certificate-card">
                  <p>
                   <a href="https://www.facebook.com/share/18scr1DsiU/" target="_blank" class="link__text">
@@ -829,21 +484,21 @@ class="about__photo" src="./images/mahmud.jpg"
                   </a>
                 </p>
                 <a href="./images/interhall.png" target="_blank">
-                  <img src="./images/interhall.png" 
-                       alt="Inter Hall Debate 2025" 
+                  <img src="./images/interhall.png"
+                       alt="Inter Hall Debate 2025"
                        class="achievement__certificate" />
                 </a>
                 <p>
-                  <a href="./images/interhall.png" 
-                     target="_blank" 
+                  <a href="./images/interhall.png"
+                     target="_blank"
                      class="link__text">
-                    View Inter Hall Debate-2025 Achievement <span>&rarr;</span>
+                    View Inter Hall Debate 2025 Achievement <span>&rarr;</span>
                   </a>
                 </p>
               </div>
             </li>
             <li>
-              🌟 Became Quarter Finalist in the 7th Inter Department Debate Festival-2026 .
+              🌟 Became Quarter Finalist in the 7th Inter Department Debate Festival - 2026.
                <div class="achievement__certificate-card">
                  <p>
                   <a href="https://www.facebook.com/share/18scr1DsiU/" target="_blank" class="link__text">
@@ -851,174 +506,100 @@ class="about__photo" src="./images/mahmud.jpg"
                   </a>
                 </p>
                 <a href="./images/interdepartment.png" target="_blank">
-                  <img src="./images/interdepartment.png" 
-                       alt="Inter Department Debate 2026" 
+                  <img src="./images/interdepartment.png"
+                       alt="Inter Department Debate 2026"
                        class="achievement__certificate" />
                 </a>
                 <p>
-                  <a href="./images/interdepartment.png" 
-                     target="_blank" 
+                  <a href="./images/interdepartment.png"
+                     target="_blank"
                      class="link__text">
-                    View Inter Department Debate -2026 Achievement <span>&rarr;</span>
+                    View Inter Department Debate 2026 Achievement <span>&rarr;</span>
                   </a>
                 </p>
               </div>
             </li>
           </ul>
-          <!--
-            If you don't have achievements yet, you can:
-            1. Remove this section for now
-            2. OR join clubs and activities at your university
-               then add them here
-               
-            TIP: Join your university's Computer Club / 
-            IT Club if you haven't already!
-          -->
         </div>
       </div>
     </section>
-
+ 
   </main>
-
-  <!-- 
-    =====================================================
-    CONTACT SECTION
-    Make it easy for people to reach you!
-    =====================================================
-  -->
-  <section class="contact" id="contact">
+ 
+  <!-- CONTACT -->
+  <section class="contact fade-in" id="contact">
     <div class="row">
       <h2>Get in Touch</h2>
       <div class="contact__info">
-
-        <!--
-          CONTACT MESSAGE
-          Keep it friendly and inviting
-          Tell people WHY they should contact you
-        -->
         <p>
-          I am currently open to internship opportunities, 
-          collaborative projects, and any guidance from 
-          experienced developers. Whether you want to discuss 
-          technology, give me advice, or just want to say 
-          "Hi 👋" - feel free to reach out! I'll try to 
+          I am currently open to internship opportunities,
+          collaborative projects, and any guidance from
+          experienced developers. Whether you want to discuss
+          technology, give me advice, or just want to say
+          "Hi 👋" - feel free to reach out! I'll try to
           respond as quickly as possible. 😊
         </p>
-
-        <!--
-          =====================================================
-          STEP 7: ADD YOUR EMAIL ADDRESS
-          Replace "your.email@example.com" with your real email
-          
-          TIP: Create a professional email like:
-          - mahmudurictu@gmail.com
-          - mahmudur.ictu@gmail.com
-          
-          AVOID unprofessional emails like:
-          - coolboy123@gmail.com
-          - ilovegames@gmail.com
-          =====================================================
-        -->
+ 
         <a href="mailto:mmr106406@gmail.com" class="btn btn--pink">
           mmr106406@gmail.com
         </a>
-
+ 
       </div>
     </div>
   </section>
-
-  <!-- 
-    =====================================================
-    FOOTER
-    Update all social media links
-    =====================================================
-  -->
+ 
+  <!-- FOOTER -->
   <footer role="contentinfo" class="footer">
     <div class="row">
       <ul class="footer__social-links">
-
-        <!--
-          =====================================================
-          STEP 8: UPDATE ALL SOCIAL MEDIA LINKS
-          
-          IMPORTANT PROFILES TO HAVE AS IT STUDENT:
-          
-          1. GitHub ⭐⭐⭐ (Most Important!)
-             - Create account: github.com
-             - Upload all your projects
-             - Keep it active!
-             
-          2. LinkedIn ⭐⭐⭐ (Very Important!)
-             - Create account: linkedin.com
-             - Add your education, skills, projects
-             - Connect with professionals
-             - Get recommendations from teachers
-             
-          3. HackerRank ⭐⭐
-             - Solve programming problems
-             - Get skill badges
-             - profile.hackerrank.com/YOUR-USERNAME
-             
-          4. LeetCode (for coding interviews)
-             - leetcode.com
-             
-          5. Facebook (Optional but common in BD)
-          
-          Replace all href="#" with your actual profile URLs
-          =====================================================
-        -->
-
-        <!-- GitHub - MOST IMPORTANT -->
+ 
         <li class="footer__social-link-item">
-          <a href="https://github.com/mahmud-21" 
+          <a href="https://github.com/mahmud-21"
              title="My GitHub Profile"
              target="_blank">
-            <img src="./images/github.svg" 
-                 class="footer__social-image" 
+            <img src="./images/github.svg"
+                 class="footer__social-image"
                  alt="GitHub">
           </a>
         </li>
-
-        <!-- LinkedIn - VERY IMPORTANT -->
+ 
         <li class="footer__social-link-item">
-          <a href="https://www.linkedin.com/in/md-mahmudur-rahman-2026ict/" 
+          <a href="https://www.linkedin.com/in/md-mahmudur-rahman-2026ict/"
              title="My LinkedIn Profile"
              target="_blank">
-            <img src="./images/linkedin.svg" 
-                 class="footer__social-image" 
+            <img src="./images/linkedin.svg"
+                 class="footer__social-image"
                  alt="LinkedIn">
           </a>
         </li>
-
-        <!-- Twitter/X (Optional) -->
+ 
         <li class="footer__social-link-item">
-          <a href="https://www.facebook.com/share/198deX6EVv/" 
+          <a href="https://www.facebook.com/share/198deX6EVv/"
              title="My Facebook Profile"
              target="_blank">
-            <img src="./images/facebook.svg" 
-                 class="footer__social-image" 
+            <img src="./images/facebook.svg"
+                 class="footer__social-image"
                  alt="Facebook">
           </a>
         </li>
       </ul>
-
-      <!-- Copyright - Update with your name and year -->
+ 
       <p>
-        &copy; 2026 - Designed & Developed by 
+        &copy; 2026 - Designed &amp; Developed by
         <a href="#top" class="link">Md Mahmudur Rahman</a>
       </p>
-
+ 
     </div>
   </footer>
-
-  <!-- Back to top button - Keep this! -->
+ 
   <a href="#top" class="back-to-top" title="Back to Top">
-    <img src="./images/arrow-up.svg" 
-         alt="Back to Top" 
+    <img src="./images/arrow-up.svg"
+         alt="Back to Top"
          class="back-to-top__image"/>
   </a>
-
+ 
   <script src="./index.js"></script>
 </body>
-
+ 
 </html>
+ 
