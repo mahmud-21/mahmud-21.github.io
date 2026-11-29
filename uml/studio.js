@@ -400,3 +400,91 @@ $('text-import').onsubmit=event=>{
 };
 refresh();
 explain();
+'use strict';
+/* quality.js – design-review layer for UML Studio.
+   Reads the shared `model` from studio.js; never mutates it.
+   1. checkModel(): rule-based model validation (like a design review)
+   2. toPlantUML(): export the drawing as text, so it can be version-controlled
+   3. Ctrl/Cmd+Z undo */
+const checkModel = m => {
+  const issues = [], names = m.nodes.map(n => n.name.trim().toLowerCase());
+  const out = n => m.edges.filter(e => e.from === n.id), into = n => m.edges.filter(e => e.to === n.id);
+  const count = t => m.nodes.filter(n => n.type === t).length;
+  if (!m.nodes.length) return issues;
+  new Set(names.filter((n, i) => names.indexOf(n) !== i)).forEach(n => issues.push(`Duplicate element name “${n}”. Names should identify one element.`));
+  m.nodes.filter(n => !out(n).length && !into(n).length && m.nodes.length > 1)
+    .forEach(n => issues.push(`“${n.name}” has no connections.`));
+  if (m.kind === 'use') {
+    m.nodes.filter(n => n.type === 'Use case' && !into(n).some(e => e.type === 'Association' && m.nodes.find(x => x.id === e.from).type === 'Actor') && !into(n).some(e => ['Include', 'Extend'].includes(e.type)))
+      .forEach(n => issues.push(`Use case “${n.name}” is not linked to any actor.`));
+    if (!count('Actor')) issues.push('A use case diagram needs at least one actor.');
+  }
+  if (m.kind === 'class') {
+    m.nodes.filter(n => !/^[A-Z]/.test(n.name)).forEach(n => issues.push(`Class “${n.name}” should start with a capital letter (UML naming convention).`));
+    m.nodes.filter(n => !n.details.trim()).forEach(n => issues.push(`Class “${n.name}” has no attributes or operations.`));
+  }
+  if (m.kind === 'activity' || m.kind === 'state') {
+    if (count('Start') !== 1) issues.push('Exactly one Start node is expected.');
+    if (!count('End') && m.kind === 'activity') issues.push('Add an End node so the flow terminates.');
+  }
+  if (m.kind === 'activity') m.nodes.filter(n => n.type === 'Decision').forEach(n => {
+    if (out(n).length < 2) issues.push(`Decision “${n.name}” needs at least two outgoing branches.`);
+    if (out(n).some(e => !e.label)) issues.push(`Label every branch of decision “${n.name}” with a guard condition.`);
+  });
+  if (m.kind === 'state') m.edges.filter(e => m.nodes.find(n => n.id === e.from).type !== 'Start' && !e.label)
+    .forEach(e => issues.push('A transition is missing its triggering event.'));
+  if (m.kind === 'sequence' && m.edges.length && m.edges[0].type === 'Return') issues.push('The first message should be a call, not a return.');
+  return issues;
+};
+
+const toPlantUML = m => {
+  const id = n => 'N' + n.id, find = i => m.nodes.find(n => n.id === i), q = s => s.replaceAll('"', "'");
+  const L = ['@startuml'];
+  const end = n => (n.type === 'Start' || n.type === 'End') ? '[*]' : id(n);
+  m.nodes.forEach(n => {
+    if (n.type === 'Actor') L.push(`actor "${q(n.name)}" as ${id(n)}`);
+    else if (n.type === 'Use case') L.push(`usecase "${q(n.name)}" as ${id(n)}`);
+    else if (n.type === 'Participant') L.push(`participant "${q(n.name)}" as ${id(n)}`);
+    else if (n.type === 'Class') L.push(`class "${q(n.name)}" as ${id(n)} {`, ...n.details.split('\n').filter(Boolean).map(d => '  ' + d), '}');
+    else if (n.type === 'Action' || n.type === 'State') L.push(`state "${q(n.name)}" as ${id(n)}`);
+    else if (n.type === 'Decision') L.push(`state "${q(n.name)}" as ${id(n)} <<choice>>`);
+  });
+  const arrows = {Association: '--', Call: '->', Return: '-->', Flow: '-->', Transition: '-->', Include: '..>', Extend: '..>', Dependency: '..>', Generalization: '--|>', Composition: '*--'};
+  m.edges.forEach(e => {
+    const a = find(e.from), b = find(e.to);
+    const tag = ['Include', 'Extend'].includes(e.type) ? `<<${e.type.toLowerCase()}>>` : e.label;
+    L.push(`${end(a)} ${arrows[e.type]} ${end(b)}${tag ? ' : ' + q(tag) : ''}`);
+  });
+  return L.concat('@enduml').join('\n');
+};
+
+const host = document.getElementById('diagram-text');
+const panel = document.createElement('div');
+panel.id = 'checks'; panel.className = 'checks';
+host.after(panel);
+const puml = document.createElement('button');
+puml.textContent = 'Export PlantUML';
+document.getElementById('json').after(puml);
+puml.onclick = () => {
+  const url = URL.createObjectURL(new Blob([toPlantUML(model)], {type: 'text/plain'}));
+  const a = Object.assign(document.createElement('a'), {href: url, download: `uml-${model.kind}.puml`});
+  document.body.append(a); a.click(); a.remove(); setTimeout(() => URL.revokeObjectURL(url), 1000);
+};
+const render = () => {
+  const issues = checkModel(model), ok = model.nodes.length && !issues.length;
+  puml.disabled = !model.nodes.length;
+  panel.replaceChildren();
+  if (!model.nodes.length) return;
+  const h = document.createElement('h3');
+  h.textContent = ok ? 'Design review: no issues found' : `Design review: ${issues.length} suggestion${issues.length > 1 ? 's' : ''}`;
+  panel.append(h);
+  if (!ok) { const ul = document.createElement('ul'); issues.forEach(t => ul.append(Object.assign(document.createElement('li'), {textContent: t}))); panel.append(ul); }
+  panel.dataset.state = ok ? 'ok' : 'warn';
+};
+new MutationObserver(render).observe(host, {childList: true, characterData: true, subtree: true});
+render();
+document.addEventListener('keydown', e => {
+  if ((e.ctrlKey || e.metaKey) && e.key.toLowerCase() === 'z' && !/INPUT|TEXTAREA|SELECT/.test(document.activeElement.tagName)) {
+    e.preventDefault(); const u = document.getElementById('undo'); if (!u.disabled) u.click();
+  }
+});
